@@ -84,10 +84,7 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-export PATH="$HOME/.dotnet:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/.local/bin/zig:$PATH"
-export PATH="$HOME/.platformio/penv/bin:$PATH"
 
 export NODE_OPTIONS="--max-old-space-size=8192"
 
@@ -99,7 +96,7 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
 # Load Angular CLI autocompletion.
-source <(ng completion script)
+command -v ng &> /dev/null && source <(ng completion script)
 
 # Machine/account-local overrides (untracked)
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
