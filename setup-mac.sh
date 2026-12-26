@@ -15,26 +15,17 @@ SOURCE_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 SYMLINKS=(
     "ideavim/.ideavimrc:$HOME/.ideavimrc"
     "zsh/.zshrc:$HOME/.zshrc"
+    "nvim:$HOME/.config/nvim"
     "zed/settings.json:$HOME/.config/zed/settings.json"
     "zed/keymap.json:$HOME/.config/zed/keymap.json"
 )
 
-# Determine OS-specific config paths and add them to symlinks
-if [[ "$OSTYPE" == "darwin"* ]]; then
-    # Check for ghostty's preferred location on macOS
-    if [ -d "$HOME/Library/Application Support/org.ghostty" ]; then
-        SYMLINKS+=("ghostty:$HOME/Library/Application Support/org.ghostty/config")
-    else
-        # Fallback to Linux-compatible path
-        SYMLINKS+=("ghostty:$HOME/.config/ghostty")
-    fi
+# Check for ghostty's preferred location on macOS
+if [ -d "$HOME/Library/Application Support/org.ghostty" ]; then
+    SYMLINKS+=("ghostty:$HOME/Library/Application Support/org.ghostty/config")
 else
-    # Linux paths
     SYMLINKS+=("ghostty:$HOME/.config/ghostty")
 fi
-
-# Add nvim symlink (same path on both OS)
-SYMLINKS+=("nvim:$HOME/.config/nvim")
 
 # Function to create a symlink
 create_symlink() {
